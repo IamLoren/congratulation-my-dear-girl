@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Квітучий сад у теплому сяйві">
+  <defs>
+    <linearGradient id="sky2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1f1330"/>
+      <stop offset="100%" stop-color="#0a0710"/>
+    </linearGradient>
+    <radialGradient id="glow2" cx="30%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#9c8bfa" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#9c8bfa" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2b" cx="75%" cy="60%" r="50%">
+      <stop offset="0%" stop-color="#ff7fa6" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ff7fa6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="line2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6c667"/>
+      <stop offset="100%" stop-color="#ff7fa6"/>
+    </linearGradient>
+    <filter id="blur2"><feGaussianBlur stdDeviation="30"/></filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#sky2)"/>
+  <rect width="960" height="540" fill="url(#glow2)" filter="url(#blur2)"/>
+  <rect width="960" height="540" fill="url(#glow2b)" filter="url(#blur2)"/>
+  <g fill="none" stroke="url(#line2)" stroke-width="2" stroke-linecap="round" opacity="0.85">
+    <path d="M220 460 C216 400 224 340 240 300"/>
+    <circle cx="240" cy="284" r="18"/>
+    <circle cx="212" cy="300" r="14"/>
+    <circle cx="266" cy="304" r="14"/>
+    <circle cx="240" cy="320" r="14"/>
+    <path d="M480 470 C476 390 486 320 502 268"/>
+    <circle cx="502" cy="248" r="22"/>
+    <circle cx="468" cy="266" r="16"/>
+    <circle cx="534" cy="270" r="16"/>
+    <circle cx="502" cy="288" r="16"/>
+    <path d="M720 460 C716 400 724 340 740 300"/>
+    <circle cx="740" cy="284" r="18"/>
+    <circle cx="712" cy="300" r="14"/>
+    <circle cx="766" cy="304" r="14"/>
+    <circle cx="740" cy="320" r="14"/>
+  </g>
+  <path d="M0 500 C240 470 340 500 480 486 C640 470 760 500 960 480 L960 540 L0 540 Z" fill="#120a1e" opacity="0.9"/>
+</svg>

@@ -1,0 +1,262 @@
+.hero {
+  position: relative;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1.5rem 4rem;
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  inset: -20% -10% auto;
+  height: 70%;
+  background:
+    radial-gradient(ellipse at 30% 40%, rgba(156, 139, 250, 0.25), transparent 60%),
+    radial-gradient(ellipse at 70% 30%, rgba(255, 127, 166, 0.22), transparent 55%);
+  pointer-events: none;
+  animation: softFloat 9s ease-in-out infinite;
+}
+
+.orb {
+  position: absolute;
+  width: min(30rem, 85vw);
+  height: min(30rem, 85vw);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(246, 198, 103, 0.16) 0%, transparent 70%);
+  top: 12%;
+  right: 4%;
+  pointer-events: none;
+  animation: softFloat 11s ease-in-out infinite reverse;
+  filter: blur(6px);
+}
+
+.deco {
+  position: absolute;
+  font-size: 1.5rem;
+  color: var(--gold-soft);
+  opacity: 0.7;
+  pointer-events: none;
+  text-shadow: 0 0 18px rgba(246, 198, 103, 0.5);
+  will-change: transform;
+}
+
+.decoA {
+  top: 16%;
+  left: 10%;
+  font-size: 1.9rem;
+  color: var(--violet-soft);
+  animation: decoFloatA 7s ease-in-out infinite;
+}
+
+.decoB {
+  top: 24%;
+  right: 12%;
+  font-size: 1.5rem;
+  animation: decoFloatB 9s ease-in-out infinite;
+  animation-delay: 0.6s;
+}
+
+.decoC {
+  bottom: 22%;
+  left: 16%;
+  font-size: 1.6rem;
+  color: var(--rose-soft);
+  animation: decoFloatC 6s ease-in-out infinite;
+  animation-delay: 1.1s;
+}
+
+@keyframes decoFloatA {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(8deg);
+  }
+}
+
+@keyframes decoFloatB {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(16px) rotate(-10deg);
+  }
+}
+
+@keyframes decoFloatC {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 34rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-accent);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+
+.nameWrap {
+  position: relative;
+  margin: 0 0 1.5rem;
+  isolation: isolate;
+  overflow: visible;
+  padding-inline: 0.12em;
+}
+
+/* Soft glow behind the name — sibling, not a parent, so background-clip stays intact. */
+.nameGlow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(3.25rem, 12vw, 7rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--gold);
+  opacity: 0.45;
+  filter: blur(22px);
+  pointer-events: none;
+  user-select: none;
+}
+
+.name {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(3.25rem, 12vw, 7rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  text-align: center;
+  white-space: nowrap;
+  overflow: visible;
+  /* Color lives on .letter so transform animations don't break clip. */
+  color: var(--gold);
+}
+
+.letter {
+  display: inline-block;
+  /* Italic glyphs overhang their box; padding keeps neighbours from clipping. */
+  padding-inline: 0.08em;
+  margin-inline: -0.05em;
+  overflow: visible;
+  background: linear-gradient(120deg, var(--gold) 0%, var(--gold-soft) 45%, var(--rose-soft) 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 10s ease-in-out infinite;
+}
+
+.support {
+  margin: 0 auto 2.5rem;
+  max-width: 24rem;
+  font-size: 1.1875rem;
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0.85rem 2rem;
+  border-radius: 999px;
+  background: linear-gradient(120deg, var(--rose), var(--violet));
+  color: var(--void);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  letter-spacing: 0.02em;
+  box-shadow: 0 16px 40px -12px rgba(255, 127, 166, 0.55);
+  border: none;
+}
+
+.ctaIcon {
+  display: inline-flex;
+  animation: bob 1.6s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+.cta:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.scrollCue {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1.6rem;
+  height: 2.6rem;
+  border: 2px solid var(--glass-border);
+  border-radius: 999px;
+  display: flex;
+  justify-content: center;
+  padding-top: 0.4rem;
+}
+
+.scrollDot {
+  width: 4px;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(var(--gold-soft), var(--rose));
+  animation: scrollDot 1.8s ease-in-out infinite;
+}
+
+@keyframes scrollDot {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0.9rem);
+  }
+}
+
+@media (max-width: 40rem) {
+  .scrollCue {
+    display: none;
+  }
+}

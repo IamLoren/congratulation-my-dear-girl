@@ -1,0 +1,118 @@
+.field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: radial-gradient(ellipse 140% 90% at 50% -10%, #1f1330 0%, var(--bg-deep) 45%, var(--void) 100%);
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.55;
+  will-change: transform;
+}
+
+.blobA {
+  width: 46vw;
+  height: 46vw;
+  top: -10%;
+  left: -8%;
+  background: radial-gradient(circle, var(--violet) 0%, transparent 70%);
+  animation: driftA 26s ease-in-out infinite;
+}
+
+.blobB {
+  width: 40vw;
+  height: 40vw;
+  top: 10%;
+  right: -12%;
+  background: radial-gradient(circle, var(--rose) 0%, transparent 70%);
+  animation: driftB 22s ease-in-out infinite;
+}
+
+.blobC {
+  width: 50vw;
+  height: 50vw;
+  bottom: -18%;
+  left: 20%;
+  background: radial-gradient(circle, var(--gold) 0%, transparent 72%);
+  opacity: 0.35;
+  animation: driftC 30s ease-in-out infinite;
+}
+
+.blobD {
+  width: 34vw;
+  height: 34vw;
+  bottom: 5%;
+  right: 5%;
+  background: radial-gradient(circle, var(--violet-soft) 0%, transparent 70%);
+  opacity: 0.3;
+  animation: driftA 34s ease-in-out infinite reverse;
+}
+
+@keyframes driftA {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(6vw, 8vh) scale(1.12);
+  }
+}
+
+@keyframes driftB {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-7vw, 6vh) scale(1.08);
+  }
+}
+
+@keyframes driftC {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(4vw, -6vh) scale(1.15);
+  }
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  animation: sparkle 4s ease-in-out infinite;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 100% 70% at 50% 40%, transparent 40%, var(--void) 100%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blobA,
+  .blobB,
+  .blobC,
+  .blobD,
+  .star {
+    animation: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  .blob {
+    filter: blur(60px);
+  }
+}

@@ -1,0 +1,211 @@
+.quiz {
+  position: relative;
+}
+
+.progressBar {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--glass-border);
+  overflow: hidden;
+  margin: 0 0 1.5rem;
+  max-width: 40rem;
+}
+
+.progressBarFill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold), var(--rose), var(--violet));
+}
+
+.panel {
+  margin-top: 0.5rem;
+  padding: 2rem 1.75rem 2.15rem;
+  border-radius: 1.75rem;
+  transform-style: preserve-3d;
+}
+
+.progress {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-accent);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+
+.question {
+  margin: 0 0 1.6rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.32;
+  color: var(--ink);
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.85rem;
+}
+
+.option {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.85rem;
+  align-items: center;
+  padding: 1rem 1.15rem;
+  border-radius: 1rem;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.optionMark {
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--glass-border);
+  position: relative;
+  flex-shrink: 0;
+  transition: border-color 0.25s ease;
+}
+
+.optionMark::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: linear-gradient(120deg, var(--gold), var(--rose));
+  transform: scale(0);
+  transition: transform 0.25s var(--ease-out);
+}
+
+.optionSelected {
+  border-color: rgba(255, 184, 207, 0.5);
+  background: rgba(255, 127, 166, 0.08);
+  color: var(--ink);
+  transform: translateX(3px);
+}
+
+.optionSelected .optionMark {
+  border-color: var(--rose);
+}
+
+.optionSelected .optionMark::after {
+  transform: scale(1);
+}
+
+.option:hover {
+  border-color: rgba(255, 184, 207, 0.35);
+  color: var(--ink);
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.7rem 1.75rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  border: none;
+  text-decoration: none;
+}
+
+.primary {
+  margin-top: 0.5rem;
+  background: linear-gradient(120deg, var(--rose), var(--violet));
+  color: var(--void);
+  box-shadow: 0 14px 34px -12px rgba(255, 127, 166, 0.55);
+}
+
+.primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.primary:focus-visible,
+.secondary:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 3px;
+}
+
+.secondary {
+  margin-top: 1.75rem;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-strong);
+  color: var(--ink);
+}
+
+.secondary:hover {
+  border-color: var(--rose);
+}
+
+.result {
+  position: relative;
+  padding-top: 2.1rem;
+  overflow: hidden;
+}
+
+.resultTitle {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5.5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.resultText {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 1.0625rem;
+  max-width: 34rem;
+}
+
+.sparkles {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.sparkles span {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+.sparkles span:nth-child(2) {
+  animation-delay: 0.3s;
+  background: var(--rose);
+}
+
+.sparkles span:nth-child(3) {
+  animation-delay: 0.6s;
+  background: var(--violet);
+}
+
+.sparkles span:nth-child(4) {
+  animation-delay: 0.9s;
+  background: var(--gold-soft);
+}
+
+@media (max-width: 40rem) {
+  .panel {
+    padding: 1.5rem 1.25rem 1.75rem;
+  }
+}

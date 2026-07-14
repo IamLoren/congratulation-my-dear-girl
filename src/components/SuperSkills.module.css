@@ -1,0 +1,90 @@
+.skills {
+  position: relative;
+}
+
+.lead {
+  margin: 0 0 1.25rem;
+  font-size: 1.1875rem;
+  max-width: 30rem;
+}
+
+.flowWrap {
+  position: relative;
+  margin: 0 0 3rem;
+}
+
+.rail {
+  position: absolute;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  left: 1.35rem;
+  width: 2px;
+  background: var(--glass-border);
+}
+
+.railFill {
+  position: absolute;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  left: 1.35rem;
+  width: 2px;
+  background: linear-gradient(var(--gold), var(--rose), var(--violet));
+  transform-origin: top;
+  box-shadow: 0 0 12px rgba(255, 127, 166, 0.5);
+}
+
+.flow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem 1.4rem;
+  align-items: start;
+  position: relative;
+}
+
+.num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  position: relative;
+  z-index: 1;
+}
+
+.role {
+  margin: 0.35rem 0 0.4rem;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  color: var(--gold-soft);
+}
+
+.text {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.closing {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.4vw, 2rem);
+  font-weight: 600;
+  line-height: 1.35;
+  max-width: 28rem;
+}

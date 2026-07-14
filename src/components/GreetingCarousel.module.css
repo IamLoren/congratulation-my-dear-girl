@@ -1,0 +1,158 @@
+.carousel {
+  max-width: 52rem;
+}
+
+.inner {
+  max-width: none;
+}
+
+.stage {
+  margin-top: 2rem;
+  padding: 1.1rem;
+  border-radius: 2rem;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 30px 70px -30px var(--glass-shadow);
+}
+
+.figure {
+  margin: 0;
+  cursor: grab;
+}
+
+.figure:active {
+  cursor: grabbing;
+}
+
+.imageWrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.4rem;
+  isolation: isolate;
+}
+
+.image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 0;
+  animation: kenBurns 7s var(--ease-soft) forwards;
+  pointer-events: none;
+}
+
+@keyframes kenBurns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+.imageSheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.16) 48%, transparent 66%);
+  transform: translateX(-120%);
+  animation: shimmerSweep 2.6s ease-in-out 0.3s 1;
+  pointer-events: none;
+}
+
+.quote {
+  margin: 1.5rem 0.35rem 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.8vw, 1.55rem);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: 38rem;
+}
+
+.progressRow {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0.75rem 0.35rem 0;
+}
+
+.progressTrack {
+  flex: 1;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--glass-border);
+  overflow: hidden;
+  position: relative;
+}
+
+.progressFill,
+.progressFillDone {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--gold), var(--rose));
+  border-radius: 999px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding: 0 0.1rem;
+}
+
+.navBtn {
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-strong);
+  color: var(--ink);
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  font-size: 1.125rem;
+  transition: transform 0.25s var(--ease-out), border-color 0.25s ease, color 0.25s ease;
+}
+
+.navBtn:hover {
+  border-color: var(--rose);
+  color: var(--rose-soft);
+  transform: translateY(-2px);
+}
+
+.navBtn:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 2px;
+}
+
+.dots {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--glass-border);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.dotActive {
+  background: linear-gradient(90deg, var(--gold), var(--rose));
+  transform: scale(1.4);
+}
+
+.dot:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 2px;
+}
+
+@media (max-width: 40rem) {
+  .stage {
+    padding: 0.65rem;
+    border-radius: 1.4rem;
+  }
+}
